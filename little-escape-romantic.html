@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#f9e7ee">
+    <title>A little escape, just for you</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            color: #59384e;
+            background: linear-gradient(145deg, #fff1e8, #f8e4ef 48%, #e9e3ff);
+            min-height: 100dvh;
+            overflow-x: hidden
+        }
+
+        main {
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: 24px 18px 48px;
+            position: relative;
+            z-index: 1
+        }
+
+        .card {
+            width: min(100%, 440px);
+            background: #ffffffa8;
+            border: 1px solid white;
+            border-radius: 32px;
+            padding: 30px 23px;
+            text-align: center;
+            box-shadow: 0 24px 70px #9a648b25;
+            backdrop-filter: blur(12px)
+        }
+
+        h1,
+        h2 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            line-height: 1.13;
+            font-size: clamp(32px, 8vw, 46px);
+            margin: 18px 0
+        }
+
+        p {
+            line-height: 1.75;
+            font-size: 16px
+        }
+
+        small,
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #956a86
+        }
+
+        .scene {
+            display: none
+        }
+
+        .scene.active {
+            display: block;
+            animation: appear .65s ease both
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: 0;
+            border-radius: 24px;
+            padding: 15px 20px;
+            background: #a64e78;
+            color: white;
+            min-height: 48px;
+            width: 100%;
+            margin-top: 10px;
+            box-shadow: 0 6px 18px #a64e7826
+        }
+
+        button.secondary {
+            background: #fff7fb;
+            color: #85476b;
+            box-shadow: none;
+            border: 1px solid #e9c9dc
+        }
+
+        button:focus-visible {
+            outline: 3px solid #70416e;
+            outline-offset: 3px
+        }
+
+        .emoji {
+            font-size: 76px;
+            display: block;
+            animation: bob 3s ease-in-out infinite
+        }
+
+        @keyframes bob {
+            50% {
+                transform: translateY(-9px)
+            }
+        }
+
+        .progress {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 28px
+        }
+
+        .dot {
+            width: 22px;
+            height: 4px;
+            background: #e6d1e0;
+            border-radius: 5px
+        }
+
+        .dot.on {
+            background: #b75c88
+        }
+
+        .orb {
+            width: 145px;
+            height: 145px;
+            margin: 36px auto;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at 30% 30%, #fff7ee, #e9b5d5 65%, #c8b3ef);
+            box-shadow: 0 0 45px #d7a8d988;
+            animation: breathe 8s ease-in-out infinite
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                transform: scale(.85)
+            }
+
+            50% {
+                transform: scale(1.18)
+            }
+        }
+
+        .float {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            animation: rise linear infinite;
+            color: #b66a99;
+            opacity: .3;
+            z-index: 0
+        }
+
+        @keyframes rise {
+            to {
+                transform: translateY(-115vh) rotate(40deg)
+            }
+        }
+
+        .burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            animation: burst 1.5s ease-out forwards
+        }
+
+        @keyframes burst {
+            to {
+                transform: translate(var(--x), var(--y)) rotate(80deg);
+                opacity: 0
+            }
+        }
+
+        .note {
+            background: #fff9fc;
+            border: 1px solid #ead2e2;
+            color: #79455f;
+            box-shadow: none;
+            text-align: left;
+            line-height: 1.5
+        }
+
+        .letter {
+            text-align: left;
+            background: #fff9f4;
+            border-radius: 18px;
+            padding: 20px;
+            font-family: Georgia, serif
+        }
+
+        .letter p {
+            font-size: 17px
+        }
+
+        .foot {
+            margin-top: 25px;
+            color: #9b7790;
+            font-size: 12px
+        }
+
+        .back {
+            background: none;
+            color: #956a86;
+            box-shadow: none;
+            font-size: 13px;
+            width: auto;
+            padding: 8px
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important
+            }
+
+            .float {
+                display: none
+            }
+        }
+
+        body {
+            background: #f5e8df;
+            color: #50343c;
+            font-family: Georgia, serif
+        }
+
+        body:before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at 15% 20%, #fff8e8 0, transparent 48%), radial-gradient(ellipse at 90% 80%, #dca6ae 0, transparent 55%), linear-gradient(135deg, #f5e8df, #e8c5c9);
+            z-index: -1
+        }
+
+        .card {
+            position: relative;
+            background: #fffaf2ed;
+            border: 1px solid #cba58b;
+            border-radius: 140px 140px 24px 24px;
+            padding: 48px 25px 26px;
+            box-shadow: 0 25px 90px #75434b25;
+            max-width: 460px
+        }
+
+        .card:before {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border: 1px solid #cba58b65;
+            border-radius: inherit;
+            pointer-events: none
+        }
+
+        .eyebrow,
+        small,
+        .foot,
+        .back {
+            font-family: system-ui, sans-serif;
+            color: #896353
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: 2.5px
+        }
+
+        h1,
+        h2 {
+            color: #743e4c;
+            font-style: italic;
+            letter-spacing: -1.5px;
+            font-size: clamp(34px, 9vw, 49px)
+        }
+
+        p {
+            font-size: 17px;
+            line-height: 1.65
+        }
+
+        button {
+            font-family: system-ui, sans-serif;
+            font-size: 14px;
+            background: linear-gradient(110deg, #824352, #ad6873, #824352);
+            background-size: 200% 100%;
+            border: 1px solid #b98080;
+            box-shadow: 0 8px 24px #82435225;
+            transition: transform .2s, background-position .6s
+        }
+
+        button:hover {
+            background-position: 100% 0
+        }
+
+        button:active {
+            transform: scale(.97)
+        }
+
+        button.secondary,
+        .note {
+            background: #fffaf3;
+            color: #754653;
+            border: 1px solid #d8b6a7
+        }
+
+        .dot {
+            background: #e7d4c6;
+            transition: background .5s
+        }
+
+        .dot.on {
+            background: #a96e62
+        }
+
+        .scene.active {
+            animation: cinema .85s cubic-bezier(.2, .7, .2, 1) both
+        }
+
+        .scene.active>* {
+            animation: unveil .8s both
+        }
+
+        .scene.active>*:nth-child(2) {
+            animation-delay: .12s
+        }
+
+        .scene.active>*:nth-child(3) {
+            animation-delay: .22s
+        }
+
+        .scene.active>*:nth-child(4) {
+            animation-delay: .32s
+        }
+
+        .scene.active>*:nth-child(5) {
+            animation-delay: .42s
+        }
+
+        .scene.active>*:nth-child(6) {
+            animation-delay: .52s
+        }
+
+        @keyframes cinema {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(.98)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes unveil {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+                filter: blur(3px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+                filter: none
+            }
+        }
+
+        .botanical {
+            width: 145px;
+            height: 145px;
+            margin: 12px auto 0;
+            display: block;
+            overflow: visible
+        }
+
+        .botanical .stem {
+            stroke-dasharray: 300;
+            stroke-dashoffset: 300;
+            animation: draw 2s ease forwards
+        }
+
+        .botanical .bloom {
+            transform-origin: 75px 49px;
+            animation: bloom 1.8s .35s both
+        }
+
+        @keyframes draw {
+            to {
+                stroke-dashoffset: 0
+            }
+        }
+
+        @keyframes bloom {
+            from {
+                opacity: 0;
+                transform: scale(.15) rotate(-20deg)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        .petal {
+            position: fixed;
+            top: -30px;
+            width: 13px;
+            height: 20px;
+            border-radius: 75% 15% 70% 25%;
+            background: linear-gradient(130deg, #f6d9d6, #b66b7c);
+            opacity: .45;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 0
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translate(0, -5vh) rotate(0)
+            }
+
+            100% {
+                transform: translate(90px, 115vh) rotate(420deg)
+            }
+        }
+
+        .orb {
+            background: radial-gradient(circle, #fffaf0, #e8b5b4 65%, #c38e83);
+            color: #8b4c58;
+            font-size: 45px;
+            outline: 1px solid #c69d85;
+            outline-offset: 12px
+        }
+
+        .scene.active>.orb {
+            animation: breathe 8s ease-in-out infinite
+        }
+
+        .letter {
+            background: repeating-linear-gradient(0deg, #fff8ed, #fff8ed 29px, #e9d8c455 30px);
+            border: 1px solid #d9b9a0;
+            box-shadow: 0 5px 18px #76513c12
+        }
+
+        .note.opened {
+            animation: noteopen .65s ease both;
+            background: #f9eee5
+        }
+
+        @keyframes noteopen {
+            0% {
+                transform: rotateX(-65deg);
+                opacity: .2
+            }
+
+            100% {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        .scene.active>.emoji {
+            animation: bob 3s ease-in-out infinite
+        }
+
+        .hugging {
+            animation: heartbeat .8s ease 2 !important
+        }
+
+        @keyframes heartbeat {
+            50% {
+                transform: scale(1.22)
+            }
+        }
+
+        .seal {
+            display: block;
+            margin: 15px auto 0;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 25%, #b86d7c, #803c50);
+            color: #f9d7b6;
+            line-height: 46px;
+            text-align: center;
+            font-size: 25px;
+            box-shadow: 0 3px 8px #633b4250
+        }
+
+        .float {
+            color: #a56b66
+        }
+
+        .foot {
+            font-size: 10px;
+            letter-spacing: 1px
+        }
+
+        @media(max-width:380px) {
+            main {
+                padding: 12px 12px 25px
+            }
+
+            .card {
+                padding: 42px 18px 20px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .petal {
+                display: none
+            }
+
+            .botanical .stem {
+                stroke-dashoffset: 0
+            }
+
+            .botanical .bloom {
+                opacity: 1
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <article class="card">
+            <div class="progress" aria-label="Journey progress"></div>
+            <section class="scene active"><span class="eyebrow">A tiny corner of the world for you</span><svg
+                    class="botanical" viewBox="0 0 150 150" aria-hidden="true">
+                    <g class="stem" fill="none" stroke="#78856b" stroke-width="2" stroke-linecap="round">
+                        <path
+                            d="M75 55 Q62 95 82 140 M70 91 Q35 66 29 84 Q44 107 70 100 M74 111 Q106 80 121 94 Q110 117 76 120" />
+                        <path d="M30 84 L68 99 M120 94 L77 118" />
+                    </g>
+                    <g class="bloom" stroke="#a45b6b" stroke-width=".8">
+                        <path fill="#d99ba4" d="M75 78 C20 72 22 27 50 25 C49 2 88 5 96 24 C132 17 135 66 75 78Z" />
+                        <path fill="#efc2c0" d="M75 76 C35 65 35 34 57 32 C67 10 104 22 105 43 C119 59 94 76 75 76Z" />
+                        <path fill="#c47b89" d="M75 73 C43 54 58 31 78 32 C105 31 111 57 75 73Z" />
+                        <path fill="#eab0b6" d="M75 64 C55 52 65 37 80 39 C95 41 95 57 75 64Z" />
+                        <path fill="none" d="M74 55 Q92 45 76 45 Q65 48 74 55" />
+                    </g>
+                </svg>
+                <h1>Hey, beautiful.</h1>
+                <p>I know you're tired. Maybe today felt a little heavier than usual. So I made you something small,
+                    just to make your heart feel a little lighter.</p>
+                <p>No expectations. No to-do lists. Just you and a little bit of my love.</p><button
+                    onclick="go(1)">Come here, my love ♡</button>
+            </section>
+            <section class="scene"><span class="eyebrow">01 · A moment for yourself</span>
+                <h2>Nothing to do right now.</h2>
+                <div class="orb" aria-hidden="true">♡</div>
+                <p id="breath">Breathe in, slowly…</p>
+                <p>Relax your shoulders. Unclench your jaw. You don't have to figure everything out tonight.</p><button
+                    onclick="go(2)">I'm ready for some love</button>
+            </section>
+            <section class="scene"><span class="eyebrow">02 · Special delivery</span><span class="emoji"
+                    id="hugEmoji">🧸</span>
+                <h2>A hug, from me to you.</h2>
+                <p id="hugText" aria-live="polite">If I could be beside you right now, I'd wrap you in my arms and let
+                    you forget the world for a while.</p><button onclick="hug()">Tap for a big warm hug
+                    🫂</button><button class="secondary" onclick="go(3)">More little surprises</button>
+            </section>
+            <section class="scene"><span class="eyebrow">03 · Open when you need a smile</span>
+                <h2>Little reminders.</h2>
+                <p>There is something for you inside each one.</p><button class="note" onclick="reveal(this,0)">💌
+                    &nbsp; When you're exhausted</button><button class="note" onclick="reveal(this,1)">🌙 &nbsp; When
+                    you're overthinking</button><button class="note" onclick="reveal(this,2)">🌻 &nbsp; When you forget
+                    how lovely you are</button><button class="note" onclick="reveal(this,3)">🦋 &nbsp; Just because I
+                    love you</button><button onclick="go(4)">One more thing…</button>
+            </section>
+            <section class="scene"><span class="eyebrow">04 · From my heart</span>
+                <h2>My favourite person.</h2>
+                <div class="letter">
+                    <p>My love,</p>
+                    <p>You don't have to be cheerful all the time around me. You don't have to pretend you're okay,
+                        either.</p>
+                    <p>I love the sleepy you, the quiet you, the messy you, and the you who just wants to curl up and do
+                        absolutely nothing.</p>
+                    <p>I wish I could take a little of today's tiredness away. Until I can hold you, I hope this makes
+                        you feel loved.</p>
+                    <p>I'm here. I'm on your team. Always.</p>
+                    <p>With all my love,<br>Your person ❤️</p><span class="seal" aria-hidden="true">♡</span>
+                </div><button onclick="go(5)">P.S. One last surprise ♡</button>
+            </section>
+            <section class="scene"><span class="eyebrow">05 · Something to look forward to</span><svg class="botanical"
+                    viewBox="0 0 150 150" aria-hidden="true">
+                    <g class="stem" fill="none" stroke="#78856b" stroke-width="2" stroke-linecap="round">
+                        <path
+                            d="M75 55 Q62 95 82 140 M70 91 Q35 66 29 84 Q44 107 70 100 M74 111 Q106 80 121 94 Q110 117 76 120" />
+                        <path d="M30 84 L68 99 M120 94 L77 118" />
+                    </g>
+                    <g class="bloom" stroke="#a45b6b" stroke-width=".8">
+                        <path fill="#d99ba4" d="M75 78 C20 72 22 27 50 25 C49 2 88 5 96 24 C132 17 135 66 75 78Z" />
+                        <path fill="#efc2c0" d="M75 76 C35 65 35 34 57 32 C67 10 104 22 105 43 C119 59 94 76 75 76Z" />
+                        <path fill="#c47b89" d="M75 73 C43 54 58 31 78 32 C105 31 111 57 75 73Z" />
+                        <path fill="#eab0b6" d="M75 64 C55 52 65 37 80 39 C95 41 95 57 75 64Z" />
+                        <path fill="none" d="M74 55 Q92 45 76 45 Q65 48 74 55" />
+                    </g>
+                </svg>
+                <h2>Let’s meet tomorrow, baby. ❤️</h2>
+                <p>Tomorrow, let’s forget the world for a little while. We’ll get something delicious, talk, laugh, and
+                    I’ll give you the longest hug.</p>
+                <p>I just want to be with you and make your day a little better. Tonight, rest well, meri jaan.
+                    Tomorrow, we’ll keep it easy. ❤️</p><button
+                    onclick="confetti();this.textContent='Sending you all my love ❤️'">A little more love
+                    ❤️</button><button class="secondary" onclick="go(0)">Experience it again ♡</button>
+            </section><button class="back hidden" id="back" onclick="go(step-1)">← Previous</button>
+            <div class="foot">Made with love, especially for you.</div>
+        </article>
+    </main>
+    <script>
+        let step = 0; const scenes = [...document.querySelectorAll('.scene')], progress = document.querySelector('.progress'); function go(n) { step = n; scenes.forEach((s, i) => s.classList.toggle('active', i === n)); progress.innerHTML = Array.from({ length: 6 }, (_, i) => `<span class="dot ${i <= n ? 'on' : ''}"></span>`).join(''); document.getElementById('back').classList.toggle('hidden', n === 0); window.scrollTo(0, 0); if (n === 1) start = Date.now() } let start = Date.now(); setInterval(() => { document.getElementById('breath').textContent = (Date.now() - start) % 8000 < 4000 ? 'Breathe in, slowly…' : 'Breathe out, gently…' }, 200); for (let i = 0; i < 17; i++) { let e = document.createElement('span'); e.className = 'float'; e.textContent = ['♡', '✧', '❀'][i % 3]; e.style.cssText = `left:${Math.random() * 100}%;font-size:${12 + Math.random() * 20}px;animation-duration:${10 + Math.random() * 14}s;animation-delay:${-Math.random() * 20}s`; document.body.append(e) } function confetti() { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; for (let i = 0; i < 30; i++) { let e = document.createElement('span'); e.className = 'burst'; e.textContent = ['💗', '✨', '🌸', '♡'][i % 4]; e.style.cssText = `left:50%;top:50%;font-size:${15 + Math.random() * 18}px;--x:${(Math.random() - .5) * innerWidth * 1.5}px;--y:${(Math.random() - .5) * innerHeight * 1.3}px`; document.body.append(e); setTimeout(() => e.remove(), 1600) } } function hug() { document.getElementById('hugEmoji').textContent = '🫂'; document.getElementById('hugEmoji').classList.remove('hugging'); void document.getElementById('hugEmoji').offsetWidth; document.getElementById('hugEmoji').classList.add('hugging'); document.getElementById('hugText').textContent = 'Hug delivered! Stay here as long as you want. No rush, baby. ❤️'; confetti() } const notes = ['You have done enough for today. Rest is something you deserve, not something you have to earn.', 'Whatever is on your mind can wait a little. You can talk to me whenever you want.', 'Even on the days you feel far from your best, you are still my favourite person.', 'Somewhere right now, there is a boy smiling just because you exist. (It’s me.)']; function reveal(b, i) { b.textContent = notes[i]; b.classList.add('opened'); b.setAttribute('aria-label', notes[i]) } for (let i = 0; i < 14; i++) { const petal = document.createElement('i'); petal.className = 'petal'; petal.setAttribute('aria-hidden', 'true'); petal.style.cssText = `left:${Math.random() * 100}%;animation-duration:${12 + Math.random() * 12}s;animation-delay:${-Math.random() * 24}s`; document.body.append(petal) } go(0);
+    </script>
+</body>
+
+</html>
